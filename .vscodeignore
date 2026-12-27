@@ -1,0 +1,9 @@
+.github/**
+.git/**
+.gitignore
+test/**
+scripts/**
+SAMPLE_TEST.md
+*.vsix
+node_modules/**
+__pycache__/**

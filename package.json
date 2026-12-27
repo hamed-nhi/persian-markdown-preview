@@ -1,0 +1,52 @@
+{
+  "name": "persian-markdown-preview",
+  "displayName": "Persian Markdown Preview",
+  "description": "Smart Persian & RTL Markdown Preview with bundled Vazirmatn font, yellow H1/H2/H3 headings for all languages, clean LTR default for English, and structured step-grid rendering.",
+  "version": "1.0.0",
+  "publisher": "hamed-nhi",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hamed-nhi/persian-markdown-preview.git"
+  },
+  "homepage": "https://github.com/hamed-nhi/persian-markdown-preview#readme",
+  "bugs": {
+    "url": "https://github.com/hamed-nhi/persian-markdown-preview/issues"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Visualization"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "persian",
+    "farsi",
+    "rtl",
+    "bidi",
+    "vazirmatn",
+    "arabic",
+    "headings"
+  ],
+  "scripts": {
+    "test": "node test/test_persian_markdown.mjs",
+    "package": "npx @vscode/vsce package"
+  },
+  "contributes": {
+    "markdown.previewStyles": [
+      "./media/persian-markdown.css"
+    ],
+    "markdown.previewScripts": [
+      "./media/persian-markdown.js"
+    ]
+  }
+}
