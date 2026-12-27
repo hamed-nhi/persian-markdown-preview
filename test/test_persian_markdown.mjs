@@ -4,6 +4,9 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const {
   detectDirection,
+  estimateReadingStats,
+  detectCalloutType,
+  extractLanguageLabel,
   isAsciiDiagram,
   parseTwoColumnLines,
   splitNumberedKey,
@@ -139,6 +142,29 @@ assert.deepEqual(splitNumberedKey('0. Auto-Discover'), { num: '0.', label: 'Auto
 assert.deepEqual(splitNumberedKey('1. Mode & Topology'), { num: '1.', label: 'Mode & Topology' });
 assert.deepEqual(splitNumberedKey('۳) مرحله سوم'), { num: '۳)', label: 'مرحله سوم' });
 assert.equal(splitNumberedKey('Auto-Discover'), null);
+passed++;
+
+// estimateReadingStats tests
+assert.deepEqual(estimateReadingStats(''), { words: 0, minutes: 1 });
+assert.deepEqual(estimateReadingStats('one two three'), { words: 3, minutes: 1 });
+const fourHundredWords = Array.from({ length: 400 }, (_, i) => `word${i}`).join(' ');
+assert.deepEqual(estimateReadingStats(fourHundredWords), { words: 400, minutes: 2 });
+passed++;
+
+// detectCalloutType tests
+assert.equal(detectCalloutType('[!NOTE] Helpful note'), 'note');
+assert.equal(detectCalloutType('  [!tip]\nPersian tip'), 'tip');
+assert.equal(detectCalloutType('[!IMPORTANT] Critical info'), 'important');
+assert.equal(detectCalloutType('[!WARNING] Watch out'), 'warning');
+assert.equal(detectCalloutType('[!CAUTION] Danger'), 'caution');
+assert.equal(detectCalloutType('Regular blockquote text'), null);
+passed++;
+
+// extractLanguageLabel tests
+assert.equal(extractLanguageLabel({ classList: ['language-python'] }), 'PYTHON');
+assert.equal(extractLanguageLabel({ classList: ['language-typescript'] }), 'TYPESCRIPT');
+assert.equal(extractLanguageLabel({ classList: ['language-plaintext'] }), '');
+assert.equal(extractLanguageLabel({ classList: [] }), '');
 passed++;
 
 console.log(`PASS: All ${passed} tests passed.`);

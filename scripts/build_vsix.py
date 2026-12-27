@@ -70,6 +70,7 @@ VSIX_MANIFEST_XML = f"""<?xml version="1.0" encoding="utf-8"?>
 FILES = [
     ("package.json", "extension/package.json"),
     ("README.md", "extension/README.md"),
+    ("README.fa.md", "extension/README.fa.md"),
     ("CHANGELOG.md", "extension/CHANGELOG.md"),
     ("LICENSE", "extension/LICENSE"),
     ("assets/icon.png", "extension/assets/icon.png"),

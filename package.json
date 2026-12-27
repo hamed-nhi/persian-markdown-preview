@@ -1,8 +1,8 @@
 {
   "name": "persian-markdown-preview",
   "displayName": "Persian Markdown Preview",
-  "description": "Smart Persian & RTL Markdown Preview with bundled Vazirmatn font, yellow H1/H2/H3 headings for all languages, clean LTR default for English, and structured step-grid rendering.",
-  "version": "1.0.0",
+  "description": "Smart Persian & RTL Markdown Preview with bundled Vazirmatn font, yellow H1/H2/H3 headings for all languages, reading toolbar, TOC drawer, callout cards, copy-code button, and structured step-grid rendering.",
+  "version": "1.1.0",
   "publisher": "hamed-nhi",
   "license": "MIT",
   "icon": "assets/icon.png",
@@ -35,7 +35,11 @@
     "bidi",
     "vazirmatn",
     "arabic",
-    "headings"
+    "headings",
+    "toc",
+    "callouts",
+    "reading-mode",
+    "copy-code"
   ],
   "scripts": {
     "test": "node test/test_persian_markdown.mjs",
